@@ -1,0 +1,41 @@
+/* Lightweight CAD viewport treatment layered over the existing dark UI. */
+:root{--line:#30393c;--panel:#101618;--bg:#0b1012}
+body:before{display:none}
+.twin-topbar{background:#0b1012;border-color:#30393c;backdrop-filter:none}
+.control-panel{background:#101618;border-color:#30393c;scrollbar-color:#4a5659 transparent}
+.panel-kicker,.section-index,.node-readout>span,.traffic-readout span,.footer-coord{color:#859295}
+.panel-rule{background:#30393c}
+.control-heading h2{font-size:11px;letter-spacing:.04em}
+.live-indicator,.live-tag i,.status-pill i{box-shadow:none}
+.node-slider{background:linear-gradient(to right,#83d9e7 var(--slider-pct),#384346 var(--slider-pct));border-radius:0}
+.node-slider::-webkit-slider-thumb{border-radius:2px;box-shadow:0 0 0 1px #d8e1e2}
+.node-slider::-moz-range-thumb{border-radius:2px;box-shadow:0 0 0 1px #d8e1e2}
+.slider-caption{border-color:#30393c;background:#131a1c;border-radius:0}
+.slider-pulse{background:#85deec;box-shadow:none;border-radius:0}
+.traffic-meter,.traffic-meter i{box-shadow:none}
+.target-picker select,.acq-field select{border-color:#3b474a;background:#131a1c;border-radius:1px;font-size:8px}
+.acq-actions button{border-radius:1px}
+.scene-shell{background:#101719}
+.scene-vignette{background:linear-gradient(0deg,#10171970,transparent 16%);}
+.scene-headline{left:26px;top:18px;padding:10px 12px;border:1px solid #374246;background:#101719e8;}
+.scene-overline{font-size:8px;color:#c4cecf}
+.scene-overline i{background:#86dce9;box-shadow:none;border-radius:0}
+.scene-headline h2{margin:8px 0 4px;font:600 15px var(--mono);letter-spacing:.01em;color:#edf2f2}
+.scene-headline h2 em{color:#93a2a5}
+.scene-headline p{margin:0;font:8px var(--mono);color:#9da9ab}
+.scene-toolbar{top:18px;right:20px;padding:4px 6px;border:1px solid #3b484b;background:#11191b;border-radius:1px;backdrop-filter:none}
+.tool-button{border-radius:1px}.tool-button:hover{background:#293438}
+.tool-divider{background:#3c484b}
+.orbit-hint{font-size:8px;color:#aab5b6}
+.scene-legend{right:20px;bottom:20px;gap:13px;padding:8px 10px;background:#11191beF;border-color:#3c484b;border-radius:1px;color:#c1cbcc}
+.legend-node,.legend-tower,.legend-car{border-radius:1px;box-shadow:none}
+.legend-node{background:#8ce2ed}.legend-tower{background:#e5e8e8}.legend-car{background:#c4d0d1}
+.scene-coordinates{left:22px;bottom:20px;padding:8px 10px;border-left:2px solid #83d9e7;background:#11191b;color:#b8c4c5}
+.scene-coordinates span,.scene-coordinates b{font-size:8px}
+.scene-corner{color:#859396}.scene-corner-tl{right:20px;top:75px;padding:7px 9px;border:1px solid #354144;background:#11191b;font-size:8px}
+.scene-corner-br{left:auto;right:20px;bottom:55px;padding:7px 9px;border:1px solid #354144;background:#11191b}
+.scene-corner-br span,.scene-corner-br b{color:#b3c0c1}
+.scene-root canvas{cursor:grab}.scene-root canvas:active{cursor:grabbing}
+@media(max-width:1050px){.scene-headline{left:16px;top:14px}.scene-headline h2{font-size:13px}}
+@media(max-width:720px){.scene-headline{left:12px;top:12px;padding:7px 8px}.scene-headline h2{font-size:11px}.scene-headline p{font-size:7px}.scene-overline{font-size:7px}.scene-corner-tl{display:none}.scene-corner-br{display:none}.scene-coordinates{left:12px;bottom:12px}.scene-legend{right:10px;bottom:10px}}
+@media(prefers-reduced-motion:reduce){.rotate-button.is-active{animation:none}}

@@ -1,0 +1,53 @@
+.research-entry{padding-top:44px;padding-bottom:44px;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid #252a2c;background:#0e1214}
+.research-entry h2{margin:0;font-weight:600;letter-spacing:-.035em;font-size:clamp(24px,4vw,34px)}
+.research-entry p{color:#abb4b7;line-height:1.6;font-size:13px;margin:8px 0 0}
+.research-actions{display:flex;align-items:center;flex-wrap:wrap;gap:11px}
+.research-entry .research-actions{flex-shrink:0}
+.results-page{font-family:var(--sans),system-ui,sans-serif}
+.results-wrap{width:min(1160px,92%);margin:auto;padding-bottom:70px}
+.results-hero{padding:62px 0 42px;border-bottom:1px solid #292f32}
+.results-hero h1{font-size:clamp(43px,7vw,81px);font-weight:500;letter-spacing:-.067em;line-height:1;margin:0 0 16px}
+.results-hero p,.results-heading p{color:#aeb7bb;max-width:65ch;font-size:14px;line-height:1.65;margin:0}
+.results-hero .research-actions{margin-top:20px}
+.results-section{padding-top:42px;scroll-margin-top:15px}
+.results-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:16px}
+.results-heading h2{font-size:clamp(24px,4vw,36px);font-weight:550;letter-spacing:-.038em;line-height:1.15;margin:0 0 5px}
+.results-heading label,.export-field{display:grid;gap:6px;color:#adb7bb;font-size:12px}
+.results-heading select,.export-field select{max-width:100%;padding:8px 11px;color:#eef0ef;border:1px solid #404b50;background:#171e22;border-radius:4px;font:inherit}
+.results-summary,.paper-figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.results-summary>div,.result-card,.result-figure{min-width:0;border:1px solid #2d363c;background:linear-gradient(150deg,#141a1d,#0e1215);border-radius:6px;padding:18px}
+.results-summary span,.results-summary small{display:block;color:#aab5ba;font-size:12px}
+.results-summary strong{display:block;color:#ffb376;font-size:clamp(24px,4.4vw,37px);letter-spacing:-.04em;margin:5px 0;font-weight:650}
+.result-card{margin-bottom:14px}
+.result-card h3{font-size:18px;margin:0 0 6px;font-weight:650}
+.result-note{font-size:12px;line-height:1.6;color:#aeb9be;margin:6px 0 0}
+.result-note a{color:#f8bc8a;text-decoration:underline;text-underline-offset:3px}
+.result-figure{margin:0;display:grid;gap:10px;align-content:start}
+.result-figure img{display:block;width:100%;height:auto;border-radius:3px;background:#fff}
+.result-figure figcaption{color:#bec6c9;font-size:12px;line-height:1.6}
+.result-figure figcaption strong{color:#f0f1ef}
+.paper-figures{grid-template-columns:repeat(2,minmax(0,1fr))}
+.paper-figures .result-figure:last-child{grid-column:1/-1}
+.results-table{overflow-x:auto;margin:10px 0 4px}
+.results-table table{border-collapse:collapse;width:100%;font-size:12px;color:#e0e7e8;white-space:nowrap}
+.results-table th,.results-table td{padding:9px 8px;border-bottom:1px solid #293235;text-align:right;font-variant-numeric:tabular-nums}
+.results-table th:first-child,.results-table td:first-child{text-align:left}
+.results-table thead{background:#1b2428;color:#b4bec1}
+.results-table tbody tr:last-child{color:#ffc691}
+.outage-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
+.outage-panel h4{margin:0 0 7px;font-size:13px}
+.outage-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;margin-bottom:9px;font-size:11px;color:#d1d9da}
+.outage-row .bar-track{grid-column:1/-1;height:5px;border-radius:10px;background:#283238;overflow:hidden}
+.outage-row .bar-track i{display:block;width:var(--bar);height:100%;background:#8fa9b4}
+.outage-row:last-child .bar-track i{background:#ffb376}
+.export-field{max-width:360px;margin-bottom:12px}
+.results-page button.button{cursor:pointer}
+.results-page button.button:disabled{opacity:.45;cursor:default}
+@media(max-width:720px){
+ .research-entry,.results-heading{display:grid;justify-content:stretch}
+ .research-entry .research-actions{flex-shrink:1}
+ .results-hero{padding-top:42px}
+ .results-summary,.paper-figures,.outage-bars{grid-template-columns:1fr}
+ .paper-figures .result-figure:last-child{grid-column:auto}
+ .result-card,.result-figure{padding:12px}
+}

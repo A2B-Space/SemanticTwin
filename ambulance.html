@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1012">
+  <title>Ambulance Twin — SemanticTwin</title>
+  <link rel="stylesheet" href="twin.css">
+  <link rel="stylesheet" href="twin-cad.css">
+  <link rel="stylesheet" href="city3d.css">
+  <link rel="stylesheet" href="ambulance.css">
+  <script src="ambulance-data.js" defer></script>
+  <script src="city3d.js" defer></script>
+  <script src="research-csv.js" defer></script>
+  <script src="ambulance.js" defer></script>
+</head>
+<body class="ambulance-page">
+  <header class="twin-topbar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>SEMANTIC<span class="brand-light">TWIN</span></span></a>
+    <div class="topbar-center">AMBULANCE PRIORITY <span class="topbar-divider">/</span> PAIRED REPLAY</div>
+    <nav aria-label="SemanticTwin sections"><a class="back-link" href="twin.html">Urban twin</a><a class="back-link" href="research-results.html">Research results ↗</a></nav>
+  </header>
+  <main class="twin-layout">
+    <aside class="control-panel ambulance-controls" aria-label="Replay controls">
+      <h1>Ambulance<br><em>beam tracking</em></h1>
+      <p class="panel-intro">Replay two held-out vehicle traces with simulated dispatch priorities and a shared beam-probe budget.</p>
+      <div class="panel-rule"></div>
+      <div class="replay-fields">
+        <label>Scheduling policy<select id="replay-policy">
+          <option value="dispatch_forecast">Dispatch + path forecasts</option>
+          <option value="dispatch_rank_risk">Dispatch + MLP-2 score risk</option>
+          <option value="dispatch_only">Dispatch priority only</option>
+          <option value="round_robin">Periodic round-robin</option>
+        </select></label>
+        <label>Probe opportunities<select id="replay-budget">
+          <option value="2">Every two slots</option><option value="1">Every slot</option>
+        </select></label>
+        <label>Replay episode<select id="replay-episode"></select></label>
+        <label class="replay-scrubber">Decision slot <output id="replay-slot" for="replay-frame"></output>
+          <input id="replay-frame" type="range" min="1" max="1" value="1">
+        </label>
+      </div>
+      <div class="replay-actions"><button id="replay-play" type="button">Play</button><button id="replay-reset" type="button">Reset</button></div>
+      <div class="panel-rule"></div>
+      <h2>Link status</h2>
+      <div id="replay-vehicles" class="replay-vehicles"></div>
+      <p id="replay-probes" class="replay-note"></p>
+      <div class="panel-rule"></div>
+      <h2>Episode CSV</h2>
+      <div class="replay-actions"><button id="replay-save" type="button">Save CSV</button><button id="replay-download" type="button">Download CSV</button></div>
+      <button id="replay-saved" class="saved-csv" type="button" disabled>Download saved CSV</button>
+      <p id="replay-csv-status" class="replay-note" role="status">Saves to this browser.</p>
+    </aside>
+    <section class="scene-shell" aria-label="Ambulance replay viewport">
+      <div id="scene-root" class="scene-root">
+        <canvas id="city-3d" aria-hidden="true"></canvas>
+        <canvas id="scene-canvas" aria-label="Recorded ambulance positions in the city model"></canvas>
+      </div>
+      <div class="scene-headline"><span class="scene-overline">28 GHz · RAY-TRACED REPLAY</span><h2>Emergency response</h2><p>Drag to orbit · Scroll to zoom</p></div>
+      <div class="scene-toolbar">
+        <button type="button" id="replay-home" class="tool-button" aria-label="Reset camera">⌂</button>
+        <select id="camera-mode" aria-label="Replay camera"><option value="orbit">City orbit</option><option value="follow">Follow priority</option><option value="map">Overhead map</option></select>
+      </div>
+      <div class="scene-legend"><span><i class="priority-key"></i> HIGH PRIORITY</span><span><i class="other-key"></i> OTHER AMBULANCE</span></div>
+      <div class="scene-corner scene-corner-br"><span id="replay-renderer"></span><br> DOTTED LINE INDICATES SERVING NODE</div>
+      <p id="replay-error" class="scene-error" role="status" hidden></p>
+    </section>
+  </main>
+</body>
+</html>

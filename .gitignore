@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.vs/
+/data/*
+!/data/mlp2/
+/data/mlp2/*
+!/data/mlp2/frozen_policy_test_summary_unit3.csv
+!/data/mlp2/s3_beam_codebook.csv
+!/data/mlp2/s3_positions.npy

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <title>Research Results — SemanticTwin</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="research.css">
+  <script src="research-data.js" defer></script>
+  <script src="research-csv.js" defer></script>
+  <script src="research-results.js" defer></script>
+</head>
+<body class="results-page">
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>SEMANTIC<span class="brand-light">TWIN</span></span></a>
+    <nav class="nav-links" aria-label="Page sections"><a href="#ambulance-results">Ambulance results</a><a href="#paper-figures">Paper figures</a><a href="#csv">CSV exports</a></nav>
+    <a class="nav-cta" href="ambulance.html">Open ambulance twin <span>↗</span></a>
+  </header>
+  <main class="results-wrap">
+    <section class="results-hero">
+      <h1>Research results</h1>
+      <p>Compare how competing ambulances share beam probes, then inspect the path forecasting, ranking and feedback figures from the SemanticTwin manuscript.</p>
+      <div class="research-actions"><a class="button button-primary" href="ambulance.html">Replay ambulance decisions <span>↗</span></a><a class="button button-quiet" href="#csv">Export results</a></div>
+    </section>
+    <section id="ambulance-results" class="results-section">
+      <div class="results-heading">
+        <div><h2>Ambulance priority</h2><p>Two held-out vehicle traces paired in replay. Dispatch priority changes every eight evaluated slots.</p></div>
+        <label>Probe budget<select id="results-budget"><option value="600">600 candidate probes</option><option value="1188">1,188 candidate probes</option></select></label>
+      </div>
+      <div class="results-summary">
+        <div><span>High-priority outage</span><strong id="kpi-outage">—</strong><small>Dispatch + path forecasts</small></div>
+        <div><span>Outage improvement</span><strong id="kpi-delta">—</strong><small>High priority versus round-robin</small></div>
+        <div><span>Other ambulance outage</span><strong id="kpi-other">—</strong><small>Dispatch + path forecasts</small></div>
+      </div>
+      <div class="result-card">
+        <h3>Outage at matched probe budgets</h3>
+        <p class="result-note">Outage counts evaluated slots below 1 bit/s/Hz. A lower percentage is better.</p>
+        <div id="outage-bars" class="outage-bars"></div>
+      </div>
+      <div class="result-card">
+        <h3>Policy comparison</h3>
+        <div class="results-table" tabindex="0" role="region" aria-label="Ambulance policy comparison">
+          <table><thead><tr><th scope="col">Policy</th><th scope="col">Probes</th><th scope="col">Priority outage</th><th scope="col">Other outage</th><th scope="col">Priority utility</th><th scope="col">Other utility</th></tr></thead><tbody id="policy-table"></tbody></table>
+        </div>
+        <p class="result-note">Mean utility is in bit/s/Hz. The dispatch-only policy adapts the priority concept from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11098004/">published 5G ambulance scheduling</a> to shared beam probes.</p>
+      </div>
+      <figure class="result-figure"><a href="research-assets/probe_outage_tradeoff.png"><img loading="lazy" width="2130" height="810" src="research-assets/probe_outage_tradeoff.png" alt="Outage versus candidate probes at both budgets for all four scheduling policies"></a><figcaption>Ambulance outage trade-off at 600 and 1,188 probes across 20 paired replay episodes.</figcaption></figure>
+    </section>
+    <section id="paper-figures" class="results-section">
+      <div class="results-heading"><div><h2>Paper figures</h2><p>Original single-target experiment and archived DeepSense comparison.</p></div></div>
+      <div class="paper-figures">
+        <figure class="result-figure"><a href="research-assets/fig1_prediction_performance.png"><img loading="lazy" width="4359" height="1665" src="research-assets/fig1_prediction_performance.png" alt="Test path survival F1 and Brier score with validation and test Top-K beam hit rates"></a><figcaption><strong>Prediction performance</strong> · MLP-1 survival forecasting and MLP-2 node–beam hit rates.</figcaption></figure>
+        <figure class="result-figure"><a href="research-assets/fig2_node_selection.png"><img loading="lazy" width="4359" height="1689" src="research-assets/fig2_node_selection.png" alt="Node selection confusion counts and match comparison against always selecting Node 2"></a><figcaption><strong>Node selection</strong> · MLP-2 versus the training-majority node reference.</figcaption></figure>
+        <figure class="result-figure"><a href="research-assets/fig3_feedback_overhead.png"><img loading="lazy" width="4486" height="1773" src="research-assets/fig3_feedback_overhead.png" alt="Top-3 hit rate by ranking reports sent for SemanticTwin and the archived DeepSense reference"></a><figcaption><strong>Ranking feedback</strong> · Report counts and Top-3 hit rates within each dataset.</figcaption></figure>
+      </div>
+    </section>
+    <section id="csv" class="results-section">
+      <div class="results-heading"><div><h2>CSV exports</h2><p>Download the selected dataset or save a CSV copy in this browser for later.</p></div></div>
+      <div class="result-card">
+        <label class="export-field">Dataset<select id="export-data">
+          <option value="ambulance">Ambulance policies · both budgets</option>
+          <option value="survival">MLP-1 path survival</option><option value="quality">MLP-1 path quality</option>
+          <option value="ranking">MLP-2 candidate ranking</option><option value="node_selection">MLP-2 node selection</option>
+          <option value="feedback">SemanticTwin and DeepSense feedback</option>
+        </select></label>
+        <div class="research-actions">
+          <button class="button button-primary" id="export-download" type="button">Download CSV</button>
+          <button class="button button-quiet" id="export-save" type="button">Save CSV</button>
+          <button class="button button-quiet" id="export-saved" type="button" disabled>Download saved CSV</button>
+        </div>
+        <p id="export-status" class="result-note" role="status">Saved copies stay in this browser.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

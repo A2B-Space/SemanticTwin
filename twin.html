@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#08090a" />
+  <meta name="description" content="SemanticTwin digital twin — an interactive 3D urban environment concept." />
+  <title>Digital Twin — SemanticTwin</title>
+  <link rel="stylesheet" href="twin.css" />
+  <link rel="stylesheet" href="twin-cad.css" />
+<link rel="stylesheet" href="city3d.css"><link rel="stylesheet" href="model-actions.css"></head>
+<body>
+  <div class="twin-progress" aria-hidden="true"><i></i></div>
+  <header class="twin-topbar">
+    <a class="brand" href="index.html"><span class="brand-mark"><i></i><i></i><i></i></span><span>SEMANTIC<span class="brand-light">TWIN</span></span></a>
+    <div class="topbar-center"><span class="live-indicator"></span><span>URBAN DIGITAL TWIN</span><span class="topbar-divider">/</span><span class="concept-badge">CAD MODEL SPACE</span></div>
+    <a class="back-link" href="index.html">← <span>Back to overview</span></a>
+  </header>
+
+  <main class="twin-layout">
+    <aside class="control-panel">
+      <a class="back-link" id="studio-link" href="training.html" target="_blank" rel="noopener">Open Model Studio →</a><p role="status" id="workspace-status"></p>
+      <div class="panel-kicker">SCENE CONTROL <span>01 / 01</span></div>
+      <h1>Urban<br/><em>environment</em></h1>
+      <p class="panel-intro">A procedural city block with a connected street grid, moving traffic and distributed wireless nodes.</p>
+      <div class="panel-rule"></div>
+      <section class="control-section">
+        <div class="control-heading"><div><span class="section-index">01</span><h2>Wireless nodes</h2></div><span class="live-tag"><i></i> LIVE</span></div>
+        <p class="control-description">Set the number of active distributed sites across rooftops and street poles.</p>
+        <div class="node-readout"><span>ACTIVE NODES</span><strong id="node-count">4</strong></div>
+        <div class="node-slider-area">
+          <div class="bubble-anchor" id="node-bubble-anchor"><output class="gooey-bubble" id="node-bubble" for="node-slider">4</output></div>
+          <input id="node-slider" class="node-slider" type="range" min="3" max="12" value="4" step="1" aria-label="Number of wireless nodes" />
+          <div class="range-labels"><span>3</span><span>8</span><span>12</span></div>
+        </div>
+        <div class="slider-caption"><span class="slider-pulse"></span><span id="node-caption">4 nodes distributed</span><span class="caption-unit">SITES</span></div>
+      </section>
+      <div class="panel-rule"></div>
+      <section class="control-section compact-section">
+        <div class="control-heading"><div><span class="section-index">02</span><h2>Traffic flow</h2></div><span class="status-pill"><i></i> RUNNING</span></div>
+        <div class="traffic-readout"><div><span>ON SCENE</span><strong id="car-count">10</strong></div><div><span>TARGET</span><strong id="car-target">10</strong></div></div>
+        <input id="car-slider" class="node-slider car-slider" type="range" min="5" max="15" value="10" step="1" aria-label="Target number of active cars" />
+        <div class="range-labels"><span>5 cars</span><span>10</span><span>15 cars</span></div>
+        <div class="traffic-meter"><i id="traffic-meter-fill"></i></div>
+        <div class="traffic-note">Cars choose routes at junctions, pause for traffic, and stay visible for at least 30 seconds.</div>
+        <label class="target-picker" for="target-car-select"><span>RADIO TARGET · UE</span><select id="target-car-select" aria-label="Select vehicle radio target"></select></label>
+      </section>
+      <div class="panel-rule"></div>
+      <section class="control-section acquisition-section">
+        <div class="control-heading"><div><span class="section-index">03</span><h2>Path acquisition</h2></div><span id="acq-status" class="status-pill"><i></i> OFFLINE</span></div>
+        <p class="control-description">Capture fresh Sionna RT paths from this live scene. Distributed nodes act as transmitters.</p>
+        <p class="control-description">10 minutes total · Balanced, dense and sparse run automatically. Keep this tab open during capture.</p><p id="saved-captures" class="control-description"></p>
+        <label class="acq-field"><span>SAMPLE EVERY</span><select id="acq-interval"><option value="0.5">0.5 seconds</option><option value="1" selected>1 second</option><option value="2">2 seconds</option></select></label>
+        <label class="control-description"><input type="checkbox" id="show-pings" checked> Show live RT pings</label>
+        <div class="acq-actions"><button id="acq-start" type="button">Capture three scenarios</button><button id="acq-pause" type="button" disabled>Pause</button><button id="acq-stop" type="button" disabled>Stop</button></div>
+        <div id="acq-progress" class="acq-progress">Connect the Sionna RT service to begin.</div>
+        <div id="acq-output" class="acq-output" hidden></div><div class="forecast-actions"><label><input type="checkbox" id="live-ranking" checked> Show deployed beam rankings</label><div id="live-result" aria-live="off">Waiting for target observations.</div></div><div data-model-actions class="forecast-actions"><button data-route="mlp2/experiment">Run saved policy experiment</button><div role="status"></div></div>
+      </section>
+      <div class="panel-rule"></div>
+      <section class="control-section scene-key">
+        <div class="control-heading"><div><span class="section-index">04</span><h2>Scene key</h2></div></div>
+        <div class="key-row"><i class="key-road"></i><span>Road &amp; lane marking</span></div>
+        <div class="key-row"><i class="key-node"></i><span>Distributed node</span></div>
+        <div class="key-row"><i class="key-beam"></i><span>Central radio tower</span></div>
+      </section>
+      <div class="panel-footer"><span class="footer-coord">SIMULATION VIEW · CITY GRID A</span><span class="footer-dot"></span></div>
+    </aside>
+
+    <section class="scene-shell" aria-label="Interactive isometric CAD city model">
+      <div id="scene-root" class="scene-root"><canvas id="city-3d" aria-hidden="true"></canvas><canvas id="scene-canvas" aria-label="Interactive isometric digital city minimodel"></canvas></div>
+      <div class="scene-vignette"></div>
+      <div class="scene-headline"><span class="scene-overline"><i></i> MODEL SPACE <span>·</span> URBAN BLOCK A—01</span><h2>Night district</h2><p>Drag to orbit · Scroll to zoom · Click a car to follow</p></div>
+      <div class="scene-coordinates"><span>URBAN TEST BLOCK</span><b>37°46'49.0"N&nbsp; 122°25'09.8"W</b></div>
+      <div class="scene-toolbar"><button id="view-home" class="tool-button" type="button" aria-label="Reset camera view" title="Reset camera view">⌂</button><span class="tool-divider"></span><button id="view-rotate" class="tool-button rotate-button" type="button" aria-label="Start automatic rotation" title="Start automatic rotation">⟳</button><span class="tool-divider"></span><select id="camera-mode" aria-label="Camera"><option value="orbit">City orbit</option><option value="follow">Follow target</option><option value="cad">CAD overview</option></select></div>
+      <div class="scene-legend"><span><i class="legend-node"></i> NODE</span><span><i class="legend-tower"></i> TOWER</span><span><i class="legend-car"></i> VEHICLE</span></div>
+      <div class="scene-corner scene-corner-tl"></div><div class="scene-corner scene-corner-br"><span>VIEWPORT</span><br/><b id="gpu-label">CANVAS · LIVE MODEL</b></div>
+      <div id="scene-error" class="scene-error" hidden>The scene could not start. Reload this page to try again.</div>
+    </section>
+  </main>
+  <svg class="svg-filters" aria-hidden="true" focusable="false"><defs><filter id="gooey"><feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9" result="goo"/><feComposite in="SourceGraphic" in2="goo" operator="atop"/></filter></defs></svg>
+  <script src="twin-ui.js" defer></script>
+  <script src="workspace.js"></script>
+  <script src="city3d.js" defer></script>
+  <script src="twin.js" defer></script>
+<script src="model-actions.js"></script></body>
+</html>

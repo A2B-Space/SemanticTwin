@@ -1,0 +1,38 @@
+.ambulance-page .twin-topbar nav{display:flex;justify-content:flex-end;align-items:center;gap:16px}
+.ambulance-page .control-panel h1{margin-top:0}
+.ambulance-page .control-panel h2{font-size:13px;margin:0 0 12px;font-weight:600}
+.replay-fields{display:grid;gap:12px}
+.replay-fields label{display:grid;gap:5px;min-width:0;font:11px var(--mono);color:#afbbbf}
+.replay-fields select,.replay-actions button,.saved-csv{border:1px solid #3a474b;background:#171e21;color:#e9eeed;border-radius:4px;padding:7px 9px;font:12px system-ui}
+.replay-fields select{width:100%}
+.replay-fields .replay-scrubber{grid-template-columns:1fr auto}
+.replay-scrubber input{grid-column:1/-1;width:100%;margin:6px 0 0;accent-color:#ffae69}
+.replay-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.replay-actions button,.saved-csv{cursor:pointer}
+.replay-actions button:hover,.saved-csv:not(:disabled):hover{border-color:#e9a870}
+.saved-csv{margin-top:7px}
+.saved-csv:disabled{opacity:.5;cursor:default}
+.replay-vehicles{display:grid;gap:7px}
+.replay-vehicle{padding:9px 10px;border:1px solid #344247;border-left:3px solid #62d1e3;border-radius:4px;background:#141c1f;color:#d9e1e3;font:10px/1.6 system-ui}
+.replay-vehicle.priority{border-left-color:#ffad66}
+.replay-vehicle strong{display:block;font-size:12px;color:#f2f4f4}
+.replay-vehicle small{font-size:10px;color:#a6b2b7}
+.replay-note{margin:7px 0 0;font:10px/1.55 var(--mono);color:#a0aeb2}
+.priority-key,.other-key{width:8px;height:8px;border-radius:50%;background:#ffad66}
+.other-key{background:#62d1e3}
+.ambulance-page #scene-canvas{background:transparent}
+.ambulance-page .scene-headline h2{font-size:clamp(15px,2vw,29px)}
+.ambulance-page .scene-corner-br{left:16px;right:auto;bottom:20px;width:max-content;max-width:calc(100% - 32px)}
+@media(max-width:720px){
+  html:has(.ambulance-page),body.ambulance-page{height:auto;overflow:auto}
+  .ambulance-page .twin-layout{display:flex;flex-direction:column;height:auto;padding-top:58px}
+  .ambulance-page .scene-shell{order:-1;position:relative;inset:auto;height:48dvh;min-height:250px}
+  .ambulance-page .control-panel{position:relative;inset:auto;max-height:none;height:auto;transform:none;border-radius:0;padding:20px}
+  .ambulance-page .control-panel:before{display:none}
+  .ambulance-page .control-panel h1,.ambulance-page .panel-intro{display:block}
+  .ambulance-page .control-panel h1{font-size:22px}
+  .ambulance-page .control-panel h1 br{display:none}
+  .ambulance-page .control-panel h1 em{margin-left:.25em}
+  .ambulance-page .scene-toolbar{top:56px}
+  .ambulance-page .twin-topbar nav{gap:10px}
+}

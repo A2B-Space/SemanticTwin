@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090b0d" />
+  <meta name="description" content="SemanticTwin — an environment-aware digital twin for intelligent mmWave beam management research." />
+  <title>SemanticTwin — See the signal before it moves</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="research.css" />
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><i></i></div>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="SemanticTwin home"><span class="brand-mark"><i></i><i></i><i></i></span><span>SEMANTIC<span class="brand-light">TWIN</span></span></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="#platform">Platform</a><a href="#research">Research</a><a href="#workflow">Workflow</a><a href="training.html">Model Training</a></nav>
+      <a class="nav-cta" href="twin.html" target="_blank" rel="noopener noreferrer">Open digital twin <span>↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> ENVIRONMENT-AWARE BEAM MANAGEMENT <span class="eyebrow-divider">/</span> RESEARCH PLATFORM</div>
+        <h1>See the signal<br/>before it <span class="accent-word">moves.</span></h1>
+        <p class="hero-lede">A living digital twin for the next generation of intelligent wireless networks. Read the city. Predict the path. Keep the connection.</p>
+        <div class="hero-actions"><a class="button button-primary" href="twin.html" target="_blank" rel="noopener noreferrer">Enter the digital twin <span>↗</span></a><a class="button button-quiet" href="#research"><span class="play-icon">↓</span> Explore the research</a></div>
+        <div class="hero-footnote"><span class="foot-line"></span><span>BUILT FOR DYNAMIC mmWAVE ENVIRONMENTS</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of an urban digital twin with wireless signal paths">
+        <div class="art-grid"></div>
+        <svg class="city-scene" viewBox="0 0 900 650" role="img" aria-label="Urban skyline, mobile vehicles and signal paths">
+          <defs>
+            <linearGradient id="skyfade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#161a1d"/><stop offset="1" stop-color="#090b0d"/></linearGradient>
+            <linearGradient id="road" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#181d20"/><stop offset="1" stop-color="#0c0f11"/></linearGradient>
+            <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb25c" stop-opacity=".28"/><stop offset="1" stop-color="#ff9b3d" stop-opacity="0"/></linearGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path d="M0 386 450 222 900 390v260H0Z" fill="url(#skyfade)"/>
+          <g class="buildings" fill="#171c1f" stroke="#333b3e" stroke-width="1">
+            <path d="M40 286 142 250l69 24v195l-171 57Z"/><path d="m142 250 71 21v198l-71-1Z" fill="#202629"/>
+            <path d="m248 231 105-38 61 22v192l-166 56Z"/><path d="m353 193 61 22v192l-61-2Z" fill="#202629"/>
+            <path d="m590 220 89-31 78 28v201l-167 48Z"/><path d="m679 189 78 28v201l-78-1Z" fill="#202629"/>
+            <path d="m770 267 72-25 58 22v169l-130 38Z"/><path d="m842 242 58 22v169l-58 0Z" fill="#202629"/>
+          </g>
+          <g stroke="#5f6b6d" stroke-opacity=".35" stroke-width="2">
+            <path d="M60 314v5m26-14v5m28-15v5m29-15v5m28-15v5M60 355v5m26-14v5m28-15v5m29-15v5m28-15v5M273 255v5m27-15v5m28-15v5m28-15v5m28-15v5M273 294v5m27-15v5m28-15v5m28-15v5m28-15v5M610 249v5m26-14v5m27-14v5m27-14v5m27-14v5M610 290v5m26-14v5m27-14v5m27-14v5m27-14v5M787 294v5m24-13v5m24-13v5m24-13v5m-72 54v5m24-13v5m24-13v5m24-13v5"/>
+          </g>
+          <path d="M0 447 450 316l450 136v198H0Z" fill="url(#road)" stroke="#343c3f" stroke-width="2"/>
+          <path d="m450 316-11 334M0 447l900 5M0 523l900-2" fill="none" stroke="#687173" stroke-opacity=".32" stroke-dasharray="18 16"/>
+          <path d="m450 324-205 320h430Z" fill="url(#beam)"/>
+          <path class="signal signal-one" d="M450 324 331 275 298 250"/><path class="signal signal-two" d="M450 324 621 269 651 230"/><path class="signal signal-three" d="M450 324 195 338 144 312"/>
+          <g filter="url(#glow)"><circle cx="450" cy="324" r="7" fill="#ffc077"/><circle cx="450" cy="324" r="18" fill="none" stroke="#ff9e45" stroke-opacity=".6"/><circle cx="450" cy="324" r="31" fill="none" stroke="#ff9e45" stroke-opacity=".28"/></g>
+          <g class="car car-a"><path d="m297 479 76-21 43 13-77 23Z" fill="#d98442"/><path d="m339 494 77-23 2 15-78 24Z" fill="#9c542d"/><path d="m316 476 23-17 43-1 22 13-44 13Z" fill="#536063"/><circle cx="337" cy="495" r="6" fill="#080a0b"/><circle cx="405" cy="476" r="6" fill="#080a0b"/></g>
+          <g class="car car-b"><path d="m511 546 63-18 37 11-63 20Z" fill="#b8c0bb"/><path d="m548 559 63-19 1 13-63 21Z" fill="#747f7d"/><path d="m527 543 20-15 35-1 18 12-37 11Z" fill="#3d4b4d"/><circle cx="545" cy="559" r="5" fill="#080a0b"/><circle cx="602" cy="542" r="5" fill="#080a0b"/></g>
+          <g class="node-label"><rect x="474" y="293" width="132" height="28" rx="5"/><text x="487" y="311">NODE · ACTIVE</text></g>
+          <g class="ue-label"><rect x="325" y="527" width="130" height="27" rx="5"/><text x="338" y="545">UE-04 · MOVING</text></g>
+          <g fill="#ffaf61"><circle cx="143" cy="312" r="4"/><circle cx="651" cy="230" r="4"/><circle cx="298" cy="250" r="4"/></g>
+          <text class="road-label" x="38" y="620">URBAN CANYON · SCHEMATIC VIEW</text>
+        </svg>
+        <div class="art-top-tag"><span class="live-dot"></span> DIGITAL TWIN <span class="tag-sep">·</span> CONCEPT VIEW</div>
+        <div class="art-coordinates">37°46'49.0"N<br/>122°25'09.8"W</div>
+        <div class="art-legend"><span><i class="legend-beam"></i> Predicted beam</span><span><i class="legend-path"></i> Propagation path</span></div>
+        <div class="art-index">01 <span>/</span> 04</div>
+      </div>
+      <a class="scroll-cue" href="#platform"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="platform section-wrap" id="platform">
+      <div class="section-heading"><div><div class="eyebrow muted">ONE CONNECTED RESEARCH ENVIRONMENT</div><h2>From city motion<br/>to confident decisions.</h2></div><p>Every layer of the research loop, connected through one coherent workspace.</p></div>
+      <div class="workspace-grid">
+        <article class="workspace-card twin-card"><div class="card-number">01 <span>— ENVIRONMENT</span></div><div class="card-icon icon-city">⌘</div><h3>Digital twin</h3><p>Explore a dynamic urban scene, mobile users, distributed nodes and the signal paths between them.</p><a href="#workflow" aria-label="Explore digital twin workflow">↗</a><div class="mini-city"><span></span><span></span><span></span><span></span><i></i></div></article>
+        <article class="workspace-card"><div class="card-number">02 <span>— LEARNING</span></div><div class="card-icon">⌁</div><h3>Dataset &amp; model studio</h3><p>Inspect generated samples, configure experiments and follow training from data to inference.</p><a href="#workflow" aria-label="Explore dataset and model workflow">↗</a><div class="mini-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="workspace-card"><div class="card-number">03 <span>— EVALUATION</span></div><div class="card-icon">◫</div><h3>Ablation &amp; evaluation</h3><p>Compare baselines, proposed models and ablations using measured experiment results.</p><a href="#workflow" aria-label="Explore evaluation workflow">↗</a><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="workspace-card"><div class="card-number">04 <span>— INFERENCE</span></div><div class="card-icon">◉</div><h3>Live demonstration</h3><p>Bring a trained model back into the moving scene and inspect beam choices over time.</p><a href="#workflow" aria-label="Explore live demonstration workflow">↗</a><div class="mini-radar"><i></i><i></i><i></i><b></b></div></article>
+      </div>
+    </section>
+
+    <section class="research section-wrap" id="research"><div class="research-copy"><div class="eyebrow muted">THE RESEARCH DIRECTION</div><h2>Multipath survival.<br/><span>Uncertainty-aware.</span></h2><p>Predict which paths are likely to persist through a changing environment, then rank beam candidates and serving nodes with sparse feedback.</p><a href="https://github.com/A2B-Space/5G-PBL-Sionna-Codes/tree/main/environment_semantic_extension" target="_blank" rel="noreferrer" class="text-link">View the existing semantic extension <span>↗</span></a></div><div class="research-steps"><div class="research-step"><span>01</span><div><b>Extract</b><small>Propagation paths &amp; groups</small></div><i>→</i></div><div class="research-step"><span>02</span><div><b>Predict</b><small>Temporal path survival</small></div><i>→</i></div><div class="research-step"><span>03</span><div><b>Quantify</b><small>Uncertainty &amp; confidence</small></div><i>→</i></div><div class="research-step"><span>04</span><div><b>Select</b><small>Node, beam &amp; action</small></div><i>↗</i></div></div></section>
+
+    <section class="section-wrap research-entry" aria-labelledby="research-entry-title">
+      <div><h2 id="research-entry-title">Research experiments</h2><p>Compare beam-tracking policies and replay ambulance priority decisions in the digital twin.</p></div>
+      <div class="research-actions"><a class="button button-primary" href="research-results.html">Research results <span>↗</span></a><a class="button button-quiet" href="ambulance.html">Ambulance twin <span>↗</span></a></div>
+    </section>
+
+    <section class="workflow section-wrap" id="workflow"><div class="workflow-top"><div class="eyebrow muted">A CAUSAL RESEARCH LOOP</div><h2>One scene. Every decision.</h2></div><div class="workflow-line"><div><span class="workflow-dot"></span><small>01 · SIMULATE</small><b>Move through the city</b><p>Vehicles and UEs generate changing geometry.</p></div><div><span class="workflow-dot"></span><small>02 · OBSERVE</small><b>Trace the channel</b><p>Sionna RT reveals the physical propagation context.</p></div><div><span class="workflow-dot"></span><small>03 · LEARN</small><b>Predict what survives</b><p>Train and evaluate with causal observations.</p></div><div><span class="workflow-dot"></span><small>04 · ACT</small><b>Choose the next beam</b><p>Bring ranked decisions into the live twin.</p></div></div></section>
+  </main>
+  <footer class="footer"><a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span>SEMANTIC<span class="brand-light">TWIN</span></span></a><span>ENVIRONMENT-AWARE INTELLIGENT BEAM MANAGEMENT</span><a href="https://github.com/A2B-Space/SemanticTwin" target="_blank" rel="noreferrer">PROJECT REPOSITORY ↗</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>

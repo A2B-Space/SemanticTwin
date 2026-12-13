@@ -1,0 +1,362 @@
+[
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        12,
+        28
+      ],
+      [
+        26,
+        42
+      ]
+    ],
+    "initial_priority": 0,
+    "alignment": 0
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        12,
+        28
+      ],
+      [
+        26,
+        42
+      ]
+    ],
+    "initial_priority": 1,
+    "alignment": 0
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        12,
+        28
+      ],
+      [
+        44,
+        60
+      ]
+    ],
+    "initial_priority": 0,
+    "alignment": 1
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        12,
+        28
+      ],
+      [
+        44,
+        60
+      ]
+    ],
+    "initial_priority": 1,
+    "alignment": 1
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        35,
+        55
+      ],
+      [
+        26,
+        46
+      ]
+    ],
+    "initial_priority": 0,
+    "alignment": 0
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        35,
+        55
+      ],
+      [
+        26,
+        46
+      ]
+    ],
+    "initial_priority": 1,
+    "alignment": 0
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        35,
+        55
+      ],
+      [
+        40,
+        60
+      ]
+    ],
+    "initial_priority": 0,
+    "alignment": 1
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        35,
+        55
+      ],
+      [
+        40,
+        60
+      ]
+    ],
+    "initial_priority": 1,
+    "alignment": 1
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        59,
+        71
+      ],
+      [
+        26,
+        38
+      ]
+    ],
+    "initial_priority": 0,
+    "alignment": 0
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        59,
+        71
+      ],
+      [
+        26,
+        38
+      ]
+    ],
+    "initial_priority": 1,
+    "alignment": 0
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        59,
+        71
+      ],
+      [
+        48,
+        60
+      ]
+    ],
+    "initial_priority": 0,
+    "alignment": 1
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        59,
+        71
+      ],
+      [
+        48,
+        60
+      ]
+    ],
+    "initial_priority": 1,
+    "alignment": 1
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        94,
+        128
+      ],
+      [
+        26,
+        60
+      ]
+    ],
+    "initial_priority": 0,
+    "alignment": 0
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        94,
+        128
+      ],
+      [
+        26,
+        60
+      ]
+    ],
+    "initial_priority": 1,
+    "alignment": 0
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        95,
+        129
+      ],
+      [
+        26,
+        60
+      ]
+    ],
+    "initial_priority": 0,
+    "alignment": 1
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        95,
+        129
+      ],
+      [
+        26,
+        60
+      ]
+    ],
+    "initial_priority": 1,
+    "alignment": 1
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        135,
+        152
+      ],
+      [
+        26,
+        43
+      ]
+    ],
+    "initial_priority": 0,
+    "alignment": 0
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        135,
+        152
+      ],
+      [
+        26,
+        43
+      ]
+    ],
+    "initial_priority": 1,
+    "alignment": 0
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        135,
+        152
+      ],
+      [
+        43,
+        60
+      ]
+    ],
+    "initial_priority": 0,
+    "alignment": 1
+  },
+  {
+    "runs": [
+      "st-20261202T153938Z-9648a3e8",
+      "st-20261113T013246Z-c5a3bb38"
+    ],
+    "frames": [
+      [
+        135,
+        152
+      ],
+      [
+        43,
+        60
+      ]
+    ],
+    "initial_priority": 1,
+    "alignment": 1
+  }
+]
