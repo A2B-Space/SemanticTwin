@@ -540,7 +540,12 @@
   canvas.addEventListener('wheel',event=>{event.preventDefault();zoom=Math.min(1.5,Math.max(.65,zoom-event.deltaY*.00065));},{passive:false});
   window.addEventListener('resize',resize,{passive:true});
   resize();
-  if(managedTwin){
+  if(publicDemo){
+    const capturePanel = document.querySelector('.acquisition-section');
+    capturePanel.previousElementSibling.hidden = true;
+    capturePanel.hidden = true;
+    document.querySelector('#workspace-status').textContent = 'Public demo · Live capture and inference run in the local workspace.';
+  }else if(managedTwin){
     setAcquisitionState('STARTING');
     acqProgress.textContent='Starting Sionna RT and checking the ray-tracing backend…';
     acqStart.disabled=true;

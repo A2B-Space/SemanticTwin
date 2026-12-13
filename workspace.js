@@ -1,5 +1,6 @@
 if (location.origin === 'http://localhost:8881') location.replace('http://127.0.0.1:8881' + location.pathname + location.search + location.hash);
 const managedTwin = location.origin === 'http://127.0.0.1:8881';
+const publicDemo = location.hostname.endsWith('.github.io');
 async function startTwinService(name) {
   if (!managedTwin) return;
   for (let attempt=0; attempt<4; attempt++) {
@@ -16,6 +17,15 @@ if (document.querySelector("#studio-startup")) (() => {
   const message = notice.querySelector('span');
   const retry = document.querySelector('#studio-retry');
   const panels = ['.model-tabs', '#mlp1-panel', '#mlp2-panel'].map(selector => document.querySelector(selector));
+  if (publicDemo) {
+    panels.forEach(panel => { panel.hidden = true; });
+    message.textContent = 'Model training and inference run in the local Python workspace.';
+    const setup = notice.querySelector('a');
+    setup.href = 'https://github.com/A2B-Space/SemanticTwin#open-the-integrated-workspace';
+    setup.textContent = 'Local setup instructions';
+    setup.hidden = false;
+    return;
+  }
   function loadScript(src) {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');

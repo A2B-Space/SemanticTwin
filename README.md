@@ -2,6 +2,8 @@
 
 An environment-aware digital twin and intelligent beam management research platform.
 
+[Open the public demo](https://a2b-space.github.io/SemanticTwin/) to explore the city, replay ambulance beam-tracking decisions, and download the research results.
+
 ## Current state
 
 The project contains a landing page, an interactive 3D Digital Twin, a dual-model studio for MLP-1 and MLP-2, an ambulance replay, and a research results dashboard.
